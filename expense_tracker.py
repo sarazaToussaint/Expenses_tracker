@@ -43,7 +43,13 @@ def view_expenses():
 
         print("\n Total Expenses: ${:.2f}".format(total))
     except FileNotFoundError:
-        print("No expenses found.")
+        print("No expenses found. Please add some first.")
+
+
+def filter_by_category():
+    category_filter = input("\n Enter category to filter by: ").lower()
+    print(f"\n Expenses in category: {category_filter}\n")
+    print("date | category | amount | description")
 
 
 if __name__ == "__main__":
