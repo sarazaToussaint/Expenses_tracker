@@ -26,11 +26,22 @@ def add_expense():
 
 def view_expenses():
     print("\n Your Expenses:\n")
+
+    total = 0.0
+
     try:
         with open("expenses.csv", mode="r") as file:
             reader = csv.reader(file)
             for row in reader:
                 print(f"{row[0]} | {row[1]} | ${row[2]} | {row[3]}")
+
+                # add to total (convert string -> float)
+                try:
+                    total += float(row[2])
+                except ValueError:
+                    pass  # Skip if amount isn't a number (e.g. bad input)
+
+        print("\n Total Expenses: ${:.2f}".format(total))
     except FileNotFoundError:
         print("No expenses found.")
 
