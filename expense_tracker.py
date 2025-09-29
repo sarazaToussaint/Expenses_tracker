@@ -77,13 +77,24 @@ def filter_by_category():
 
 if __name__ == "__main__":
     print("💰 Welcome to Expense Tracker")
-    print("1. Add Expense")
-    print("2. View Expenses")
-    choice = input("Choose an option (1 or 2): ")
 
-    if choice == "1":
-        add_expense()
-    elif choice == "2":
-        view_expenses()
-    else:
-        print("❌ Invalid choice")
+    while True:
+        print("\nChoose an option:")
+        print("1. Add Expense")
+        print("2. View all expenses")
+        print("3. Filter by category")
+        print("4. Exit")
+
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            add_expense()
+        elif choice == "2":
+            view_expenses()
+        elif choice == "3":
+            filter_by_category()
+        elif choice == "4":
+            print("Gooby!")
+            break
+        else:
+            print("❌ Invalid choice, Try again.")
